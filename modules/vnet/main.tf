@@ -1,0 +1,23 @@
+data "azurerm_resource_group" "rg_hamid" {
+  name = "ODL-azure-1145316"
+}
+
+
+
+resource "azurerm_virtual_network" "vnet" {
+  name                = var.vnet_name
+  location            = data.azurerm_resource_group.rg_hamid.location
+  resource_group_name = data.azurerm_resource_group.rg_hamid.name
+  address_space       = var.address_space
+
+
+}
+
+resource "azurerm_subnet" "my_subnets" {
+  for_each             = var.subnets
+  name                 = each.key
+  resource_group_name  = data.azurerm_resource_group.rg_hamid.name
+  virtual_network_name = azurerm_virtual_network.vnet.name
+  address_prefixes     = each.value
+
+}
