@@ -2,55 +2,20 @@ trigger:
 - main
 
 pool:
-  vmImage: ubuntu-latest
-stages:
-- stage: "BuildStage"
-  jobs:
-  - job: Build
-    displayName: "BuildJob"
-    steps:
-    - task: PublishPipelineArtifact@1
-      inputs:
-        targetPath: '$(Pipeline.Workspace)'
-        artifact: 'drop'
-        publishLocation: 'pipeline'
+  name: my-agent-pool
 
-# - stage: "DeploytoDev"
-#   jobs:
-#   - job: Dev
-#     steps:
-#     - task: TerraformInstaller@1
-#       inputs:
-#         terraformVersion: 'latest'
-#     - task: TerraformTaskV4@4
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'init'
-#         workingDirectory: '$(Pipeline.Workspace)/s'
-#         backendServiceArm: 'connections'
-#         backendAzureRmResourceGroupName: 'ODL-azure-1065280'
-#         backendAzureRmStorageAccountName: 'ninastaccountnew'
-#         backendAzureRmContainerName: 'mycontainer'
-#         backendAzureRmKey: 'dev-terraform.tfstate'
-    
-#     - task: TerraformTaskV4@4
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'validate'
-#         workingDirectory: '$(Pipeline.Workspace)/s'
-    
-#     - task: TerraformTaskV4@4
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'plan'
-#         workingDirectory: '$(Pipeline.Workspace)/s'
-#         commandOptions: '-var-file=dev.tfvars'
-#         environmentServiceNameAzureRM: 'connections'
-    
-#     - task: TerraformTaskV4@4
-#       inputs:
-#         provider: 'azurerm'
-#         command: 'apply'
-#         workingDirectory: '$(Pipeline.Workspace)/s'
-#         commandOptions: '-var-file=dev.tfvars'
-#         environmentServiceNameAzureRM: 'connections'
+resources:
+  repositories:
+  - repository: tf_template
+    type: git
+    name: tf_template   # ADO project/repo name
+
+stages:
+- template: stages/deploy.yaml@tf_template
+  parameters:
+    environmentName: dev
+    serviceConnection: DevOpsServicePrincipal
+    resourceGroup: ODL-azure-1145316
+    storageAccount: ninast
+    tfstateKey: dev.tfstate
+    validationEmail: 'sharatbhaskar1988@gmail.com'
