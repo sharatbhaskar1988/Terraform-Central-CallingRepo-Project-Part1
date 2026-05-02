@@ -6,3 +6,10 @@ provider.tf
 .terraform/
 *.tfstate
 *.tfstate.*
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfstate
+*.tfstate.*
+azure-pipelines.yml
