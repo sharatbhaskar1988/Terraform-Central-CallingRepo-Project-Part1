@@ -13,3 +13,4 @@ provider.tf
 *.tfstate
 *.tfstate.*
 azure-pipelines.yml
+.terraform.lock.hcl
