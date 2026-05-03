@@ -4,6 +4,42 @@ trigger:
 pool:
   name: my-agent-pool
 
+
+parameters:
+- name: environment
+  displayName: Select Environment
+  type: string
+  default: dev
+  values:
+    - dev
+    - qa
+    - uat
+    - prod
+
+- name: environmentConfig
+  type: object
+  default:
+    dev:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: rg-dev
+      storageAccount: devstorage
+      container: tfstate
+    qa:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: rg-qa
+      storageAccount: qastorage
+      container: tfstate
+    uat:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: rg-uat
+      storageAccount: uatstorage
+      container: tfstate
+    prod:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: rg-prod
+      storageAccount: prodstorage
+      container: tfstate
+
 resources:
   repositories:
   - repository: tf_temp
@@ -13,12 +49,12 @@ resources:
 stages:
 - template: stages/tf_deploy.yaml@tf_temp
   parameters:
-    environmentName: dev
-    serviceConnection: DevOpsServicePrincipal
-    resourceGroup: ODL-azure-1145316
-    storageAccount: ninast
-    tfstateKey: dev.tfstate
+    environmentName: ${{ parameters.environment }}
+    serviceConnection: ${{ parameters.environmentConfig[parameters.environment].serviceConnection }}
+    resourceGroup: ${{ parameters.environmentConfig[parameters.environment].resourceGroup }}
+    storageAccount: ${{ parameters.environmentConfig[parameters.environment].storageAccount }}
+    tfstateKey: ${{ parameters.environment }}.tfstate
     validationEmail: 'sharatbhaskar1988@gmail.com'
-    container: tfstate
+    container: ${{ parameters.environmentConfig[parameters.environment].container }}
     
   
