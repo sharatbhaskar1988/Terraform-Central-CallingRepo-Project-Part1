@@ -19,4 +19,6 @@ stages:
     storageAccount: ninast
     tfstateKey: dev.tfstate
     validationEmail: 'sharatbhaskar1988@gmail.com'
+    container: tfstate
+    
   
