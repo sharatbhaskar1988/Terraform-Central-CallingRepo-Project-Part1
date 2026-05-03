@@ -6,12 +6,12 @@ pool:
 
 resources:
   repositories:
-  - repository: tf_template
+  - repository: tf_temp
     type: git
-    name: tf_template   # ADO project/repo name
+    name: tf_temp   # ADO project/repo name
 
 stages:
-- template: stages/deploy.yaml@tf_template
+- template: stages/tf_deploy.yaml@tf_temp
   parameters:
     environmentName: dev
     serviceConnection: DevOpsServicePrincipal
