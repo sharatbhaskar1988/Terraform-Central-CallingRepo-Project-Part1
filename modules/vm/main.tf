@@ -1,13 +1,13 @@
-resource "azurerm_resource_group" "rg_hamid" {
+data "azurerm_resource_group" "rg_hamid" {
   name = "ODL-azure-1145316"
-  location = "centralIndia"
+  #location = "centralIndia"
 }
 
 
 resource "azurerm_network_interface" "main" {
   name                = var.interface_name
-  location            = resource.azurerm_resource_group.rg_hamid.location
-  resource_group_name = resource.azurerm_resource_group.rg_hamid.name
+  location            = data.azurerm_resource_group.rg_hamid.location
+  resource_group_name = data.azurerm_resource_group.rg_hamid.name
 
   ip_configuration {
     name                          = var.ip_configuration_name
@@ -20,8 +20,8 @@ resource "azurerm_network_interface" "main" {
 
 resource "azurerm_virtual_machine" "vm" {
   name                  = var.my_vm
-  location              = resource.azurerm_resource_group.rg_hamid.location
-  resource_group_name   = resource.azurerm_resource_group.rg_hamid.name
+  location              = data.azurerm_resource_group.rg_hamid.location
+  resource_group_name   = data.azurerm_resource_group.rg_hamid.name
   network_interface_ids = [azurerm_network_interface.main.id]
   vm_size               = var.vm_size
 
