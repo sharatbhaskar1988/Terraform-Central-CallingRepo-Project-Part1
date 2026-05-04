@@ -21,23 +21,23 @@ parameters:
   default:
     dev:
       serviceConnection: DevOpsServicePrincipal
-      resourceGroup: rg-dev
+      resourceGroup: ODL-azure-1145316
       storageAccount: ninast
       container: tfstate
     qa:
       serviceConnection: DevOpsServicePrincipal
-      resourceGroup: rg-qa
-      storageAccount: qastorage
+      resourceGroup: ODL-azure-1145316
+      storageAccount: ninast
       container: tfstate
     uat:
       serviceConnection: DevOpsServicePrincipal
-      resourceGroup: rg-uat
-      storageAccount: uatstorage
+      resourceGroup: ODL-azure-1145316
+      storageAccount: ninast
       container: tfstate
     prod:
       serviceConnection: DevOpsServicePrincipal
-      resourceGroup: rg-prod
-      storageAccount: prodstorage
+      resourceGroup: ODL-azure-1145316
+      storageAccount: ninast
       container: tfstate
 
 resources:
