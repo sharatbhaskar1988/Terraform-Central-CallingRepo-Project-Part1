@@ -1,14 +1,14 @@
-resource "azurerm_resource_group" "rg_hamid" {
+data "azurerm_resource_group" "rg_hamid" {
   name = "ODL-azure-1145316"
-  location = "centralIndia"
+  #location = "centralIndia"
 }
 
 
 
 resource "azurerm_virtual_network" "vnet" {
   name                = var.vnet_name
-  location            = resource.azurerm_resource_group.rg_hamid.location
-  resource_group_name = resource.azurerm_resource_group.rg_hamid.name
+  location            = data.azurerm_resource_group.rg_hamid.location
+  resource_group_name = data.azurerm_resource_group.rg_hamid.name
   address_space       = var.address_space
 
 
