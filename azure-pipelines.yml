@@ -22,7 +22,7 @@ parameters:
     dev:
       serviceConnection: DevOpsServicePrincipal
       resourceGroup: rg-dev
-      storageAccount: devstorage
+      storageAccount: ninast
       container: tfstate
     qa:
       serviceConnection: DevOpsServicePrincipal
