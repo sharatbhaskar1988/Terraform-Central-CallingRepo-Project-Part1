@@ -1,4 +1,4 @@
-resource "azurerm_resource_group" "rg_hamid" {
+resource "azurerm_resource_group" "rg_sharat" {
   name = "sharatrg"
   location = "centralIndia"
 }
