@@ -1,6 +1,6 @@
 resource "azurerm_resource_group" "rg_hamid" {
   name = "ODL-azure-1145316"
-  #location = "centralIndia"
+  location = "centralIndia"
 }
 
 
