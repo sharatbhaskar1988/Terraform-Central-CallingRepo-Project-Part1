@@ -1,0 +1,68 @@
+trigger: none
+
+schedules:
+- cron: "0 2 * * *"
+  displayName: "Daily Drift Detection"
+  branches:
+    include:
+    - main
+  always: true
+
+pool:
+  name: my-agent-pool
+
+parameters:
+- name: environment
+  displayName: Select Environment
+  type: string
+  default: dev
+  values:
+    - dev
+    - qa
+    - uat
+    - prod
+
+- name: environmentConfig
+  type: object
+  default:
+    dev:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: ODL-azure-1145316
+      storageAccount: ninastt
+      container: tfstate
+
+    qa:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: ODL-azure-1145316
+      storageAccount: ninastt
+      container: tfstate
+
+    uat:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: ODL-azure-1145316
+      storageAccount: ninastt
+      container: tfstate
+
+    prod:
+      serviceConnection: DevOpsServicePrincipal
+      resourceGroup: ODL-azure-1145316
+      storageAccount: ninastt
+      container: tfstate
+
+resources:
+  repositories:
+  - repository: tf_temp
+    type: git
+    name: tf_temp
+
+stages:
+- template: stages/tf_drift.yaml@tf_temp
+  parameters:
+    environmentName: ${{ parameters.environment }}
+    serviceConnection: ${{ parameters.environmentConfig[parameters.environment].serviceConnection }}
+    resourceGroup: ${{ parameters.environmentConfig[parameters.environment].resourceGroup }}
+    storageAccount: ${{ parameters.environmentConfig[parameters.environment].storageAccount }}
+    container: ${{ parameters.environmentConfig[parameters.environment].container }}
+    tfstateKey: ${{ parameters.environment }}.tfstate
+    validationEmail: 'sharatbhaskar1988@gmail.com'
+    failOnChanges: true
