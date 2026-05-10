@@ -56,7 +56,7 @@ resources:
     name: tf_temp
 
 stages:
-- template: stages/tf_drift.yaml@tf_temp
+- template: stages/tf_drfit.yaml@tf_temp
   parameters:
     environmentName: ${{ parameters.environment }}
     serviceConnection: ${{ parameters.environmentConfig[parameters.environment].serviceConnection }}
