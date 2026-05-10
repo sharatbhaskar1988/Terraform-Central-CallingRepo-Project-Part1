@@ -33,7 +33,7 @@ terraform {
       version = "4.71.0"
     }
   }
-  #backend "azurerm" {}
+  backend "azurerm" {}
 }
 
 provider "azurerm" {
